@@ -3,7 +3,6 @@
   const MOODS = {
     sunny: {
       city: '大理市',
-      tag: '示例晴日',
       temp: '14°',
       hi: '15°',
       lo: '4°',
@@ -20,7 +19,6 @@
     },
     cloudy: {
       city: '北京市',
-      tag: '多云',
       temp: '6°',
       hi: '9°',
       lo: '1°',
@@ -37,7 +35,6 @@
     },
     rain: {
       city: '浦东新区',
-      tag: '示例阴雨',
       temp: '5°',
       hi: '8°',
       lo: '4°',
@@ -54,7 +51,6 @@
     },
     night: {
       city: '北京市',
-      tag: '示例晴夜',
       temp: '-2°',
       hi: '0°',
       lo: '-7°',
@@ -71,12 +67,11 @@
     },
     snow: {
       city: '哈尔滨',
-      tag: '示例降雪',
       temp: '-9°',
       hi: '-6°',
       lo: '-16°',
       cond: '中雪 · 景深飘雪与冷灰云幕',
-      screen: 'widget',
+      screen: 'cities',
       palette: [[112, 126, 144], [134, 149, 168], [158, 173, 188]],
       cloudColor: [228, 234, 242],
       cloudAlpha: 0.42,
@@ -442,7 +437,7 @@
     const m = MOODS[mood];
     if (!m) return;
     applyHeroDisplay(
-      { locLabel: `${m.city} · ${m.tag}`, temp: m.temp, hi: m.hi, lo: m.lo, cond: m.cond, screen: m.screen },
+      { locLabel: m.city, temp: m.temp, hi: m.hi, lo: m.lo, cond: m.cond, screen: m.screen },
       mood,
       mood,
       syncPhone,
@@ -596,6 +591,14 @@
 
   async function detectIpLocation() {
     try {
+      const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=zh-Hans');
+      const d = await r.json();
+      if (d && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+        const city = (d.locality || d.city || d.principalSubdivision || '').trim();
+        if (city) return { city, lat: d.latitude, lon: d.longitude };
+      }
+    } catch (_) {}
+    try {
       const r = await fetch('https://ipwho.is/?lang=zh-CN');
       const d = await r.json();
       if (d && d.success !== false && typeof d.latitude === 'number') {
@@ -608,18 +611,13 @@
       }
     } catch (_) {}
     try {
-      const r = await fetch('https://get.geojs.io/v1/ip/geo.json');
+      const r = await fetch('https://ipinfo.io/json');
       const d = await r.json();
-      const lat = parseFloat(d.latitude);
-      const lon = parseFloat(d.longitude);
-      if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-        let city = d.city || d.region || '当前位置';
-        try {
-          const gr = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&localityLanguage=zh-Hans`);
-          const gd = await gr.json();
-          city = gd.locality || gd.city || gd.principalSubdivision || city;
-        } catch (_) {}
-        return { city, lat, lon };
+      if (d && d.loc) {
+        const [lat, lon] = d.loc.split(',').map(Number);
+        if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+          return { city: d.city || d.region || '当前位置', lat, lon };
+        }
       }
     } catch (_) {}
     return null;
@@ -654,11 +652,11 @@
       const hi = Math.round(daily.temperature_2m_max[0]);
       const lo = Math.round(daily.temperature_2m_min[0]);
       const condText = wmoText(cur.weather_code);
-      const screen = sky === 'rain' ? 'rain' : (sky === 'snow' ? 'widget' : (sky === 'night' ? 'details' : 'sunny'));
+      const screen = sky === 'rain' ? 'rain' : (sky === 'snow' ? 'cities' : (sky === 'night' ? 'details' : 'sunny'));
 
       localWeather = {
         city: loc.city,
-        locLabel: `${loc.city} · 当前 IP 实时天气`,
+        locLabel: loc.city,
         temp: `${temp}°`,
         hi: `${hi}°`,
         lo: `${lo}°`,

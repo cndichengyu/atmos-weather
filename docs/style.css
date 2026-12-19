@@ -264,7 +264,7 @@ body[data-weather="rain"] .wcard::after {
 
 /* HERO */
 .hero {
-  padding: 128px 0 72px;
+  padding: 138px 0 72px;
 }
 
 .hero-grid {
@@ -443,15 +443,16 @@ body[data-weather="rain"] .wcard::after {
 
 .phone-frame {
   position: relative;
-  width: min(312px, 82vw);
+  width: min(308px, 82vw);
   aspect-ratio: 640 / 1422;
-  padding: 9px;
-  border-radius: 44px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.14) 45%, rgba(20, 30, 45, 0.45));
+  padding: 10px;
+  border-radius: 48px;
+  background: linear-gradient(150deg, #323740 0%, #15181e 48%, #262b33 100%);
   box-shadow:
-    0 34px 80px rgba(0, 0, 0, 0.38),
-    0 8px 22px rgba(0, 0, 0, 0.22),
-    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    0 0 0 1.5px rgba(255, 255, 255, 0.30),
+    0 34px 80px rgba(0, 0, 0, 0.42),
+    0 10px 26px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.34);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -461,9 +462,10 @@ body[data-weather="rain"] .wcard::after {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 36px;
+  border-radius: 38px;
   overflow: hidden;
-  background: #1a2433;
+  background: #121822;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .phone-screen img {
@@ -736,31 +738,25 @@ body[data-weather="rain"] .wcard::after {
 .mini-metric b { display: block; font-size: 14px; margin-bottom: 2px; }
 .mini-metric span { font-size: 12px; color: var(--text-dim); }
 
-/* 桌面小组件三尺寸示意 */
-.widget-sizes {
+/* 桌面小组件实拍展示 */
+.widget-showcase {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  margin-top: 16px;
+  justify-content: flex-end;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-.ws-box {
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.widget-showcase img {
+  display: block;
+  height: 148px;
+  width: auto;
+  border-radius: 22px;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.28));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ws-sm { width: 88px; height: 88px; }
-.ws-md { width: 158px; height: 88px; }
-.ws-lg { width: 158px; height: 126px; }
-.ws-box small { font-size: 11px; color: rgba(255, 255, 255, 0.78); font-weight: 600; }
-.ws-box strong { font-size: 22px; font-weight: 300; line-height: 1.1; }
-.ws-box span { font-size: 10.5px; color: rgba(255, 255, 255, 0.65); }
+.widget-showcase img:hover { transform: translateY(-4px); }
 
 /* 数据源标签 */
 .source-list {
