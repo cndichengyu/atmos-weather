@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/atmos-weather/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/cndichengyu/atmos-weather/releases/download/v1.0.0/atmos-weather-v1.0.0.apk"><strong>⬇️ 立即下载 (v1.0.0)</strong></a>
+  <a href="https://github.com/cndichengyu/atmos-weather/releases/download/v1.1.0/atmos-weather-v1.1.0.apk"><strong>⬇️ 立即下载 (v1.1.0)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/atmos-weather/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -29,6 +29,7 @@
 </p>
 
 <p align="center">
+  <img src="docs/images/wind_map.png" width="185" alt="动态风力流线地图" />
   <img src="docs/images/map.png" width="185" alt="全屏降水雷达地图" />
   <img src="docs/images/cities.png" width="185" alt="城市管理与搜索" />
   <img src="docs/images/widget.png" width="185" alt="iOS 风格桌面小组件" />

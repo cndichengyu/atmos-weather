@@ -154,6 +154,7 @@
   };
 
   const SCREENS = {
+    wind: { src: 'images/wind_map.png', alt: '动态风力流线地图 · 深钴蓝底图与 12 小时风速轴' },
     map: { src: 'images/map.png', alt: '全屏降水雷达与 12 小时时间轴' },
     widget: { src: 'images/widget.png', alt: 'iOS 风格桌面天气小组件' },
     details: { src: 'images/details.png', alt: '风罗盘、写实 3D 月相、日落与紫外线' },
