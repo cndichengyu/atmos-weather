@@ -54,11 +54,11 @@
               <button class="mood-btn" data-mood="snow" type="button">❄ 雪</button>
             </div>
 
-            <div class="hero-loc" id="hero-loc" title="点击切回当前位置实时天气">
+            <div class="hero-loc" id="hero-loc" style="display:none" title="当前位置实时天气">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21 3L3 10.5l7.5 1.5L12 19.5 21 3z"/>
               </svg>
-              <span id="hero-loc-text">我的位置</span>
+              <span id="hero-loc-text"></span>
             </div>
 
             <div class="hero-weather-head">
@@ -104,14 +104,64 @@
           <div class="hero-phone-col">
             <div class="phone-frame">
               <div class="phone-screen">
-                <img id="hero-phone-img" src="images/sunny.png" alt="晴日大理 · 日轮与 22° 日晕动效" />
+                <!-- 实时同步天气界面（随顶部 定位 / 晴 / 雨 / 夜 / 雪 联动） -->
+                <div class="live-phone" id="live-phone" data-sky="sunny">
+                  <canvas id="phone-sky-canvas" aria-hidden="true"></canvas>
+                  <div class="lp-content">
+                    <div class="lp-status">
+                      <span id="lp-clock">15:00</span>
+                      <span>5G ▂▄▆█ 🔋</span>
+                    </div>
+                    <div class="lp-head">
+                      <div class="lp-subloc" id="lp-subloc"></div>
+                      <div class="lp-city" id="lp-city">晴朗</div>
+                      <div class="lp-temp" id="lp-temp">14°</div>
+                      <div class="lp-hilo">
+                        <span class="lp-hilo-item"><span class="lp-hilo-k"><span>最</span><span>高</span></span><span id="lp-hi">15°</span></span>
+                        <span class="lp-hilo-item"><span class="lp-hilo-k"><span>最</span><span>低</span></span><span id="lp-lo">4°</span></span>
+                      </div>
+                      <div class="lp-feels" id="lp-feels">体感温度：12°</div>
+                    </div>
+
+                    <div class="lp-card">
+                      <div class="lp-aqi-t" id="lp-aqi-t">26 - 优</div>
+                      <div class="lp-aqi-bar"><div class="lp-aqi-dot" id="lp-aqi-dot"></div></div>
+                      <div class="lp-aqi-s" id="lp-aqi-s">当前 AQI (CN) 为 26。</div>
+                    </div>
+
+                    <div class="lp-card">
+                      <div class="lp-hr-head">
+                        <div><strong>天气状况</strong><span>气温 (°C)</span></div>
+                        <div class="lp-pill3"><span>⛅</span><span style="opacity:.65">💧</span><span style="opacity:.65">🌬</span></div>
+                      </div>
+                      <div class="lp-hours" id="lp-hours"></div>
+                    </div>
+
+                    <div class="lp-card" style="padding-bottom:6px">
+                      <div class="lp-daily-head">📅 10 日天气预报</div>
+                      <div id="lp-daily"></div>
+                    </div>
+
+                    <div class="lp-bar" aria-hidden="true">
+                      <div class="lp-glass-btn">🗺</div>
+                      <div class="lp-glass-dots">
+                        <span style="font-size:8px">➤</span>
+                        <span class="lp-dot on"></span>
+                        <span class="lp-dot"></span>
+                        <span class="lp-dot"></span>
+                      </div>
+                      <div class="lp-glass-btn">☰</div>
+                    </div>
+                  </div>
+                </div>
+                <img id="hero-phone-img" class="hidden" src="images/map.png" alt="全屏降水雷达与 12 小时时间轴" />
               </div>
             </div>
             <div class="screen-tabs" role="tablist" aria-label="切换真机预览">
-              <button class="screen-tab active" data-screen="sunny" type="button">晴日</button>
-              <button class="screen-tab" data-screen="rain" type="button">阴雨</button>
+              <button class="screen-tab active" data-screen="live" type="button">实时画面</button>
               <button class="screen-tab" data-screen="map" type="button">雷达地图</button>
               <button class="screen-tab" data-screen="widget" type="button">桌面组件</button>
+              <button class="screen-tab" data-screen="details" type="button">月相与风</button>
               <button class="screen-tab" data-screen="cities" type="button">城市列表</button>
             </div>
           </div>

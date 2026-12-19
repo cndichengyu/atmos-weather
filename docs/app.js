@@ -1,13 +1,27 @@
 (() => {
-  // ------------------------------------------------------------ 天气场景配置
+  // ------------------------------------------------------------ 天气场景配置（非定位模式不显示城市名）
   const MOODS = {
     sunny: {
-      city: '大理市',
+      title: '晴朗',
       temp: '14°',
       hi: '15°',
       lo: '4°',
+      feels: '体感温度：12°',
       cond: '晴朗 · 22° 日晕与光学镜头光斑',
-      screen: 'sunny',
+      aqi: 24,
+      aqiCat: '优',
+      hours: [
+        { t: '现在', i: '☀️', p: '', v: '14°' },
+        { t: '15时', i: '☀️', p: '', v: '15°' },
+        { t: '16时', i: '☀️', p: '', v: '14°' },
+        { t: '17时', i: '🌤', p: '', v: '12°' },
+        { t: '18:20', i: '🌇', p: '', v: '日落' },
+      ],
+      days: [
+        { l: '今天', i: '☀️', lo: '4°', hi: '15°', f0: 25, fw: 58, c: '#55C2F5,#8BD86A,#FFD60A' },
+        { l: '周日', i: '☀️', lo: '5°', hi: '16°', f0: 30, fw: 60, c: '#55C2F5,#8BD86A,#FFD60A' },
+        { l: '周一', i: '⛅', lo: '4°', hi: '14°', f0: 25, fw: 52, c: '#55C2F5,#8BD86A' },
+      ],
       palette: [[31, 104, 196], [73, 148, 223], [126, 184, 236]],
       cloudColor: [255, 255, 255],
       cloudAlpha: 0.24,
@@ -18,12 +32,26 @@
       godRays: 0,
     },
     cloudy: {
-      city: '北京市',
-      temp: '6°',
-      hi: '9°',
-      lo: '1°',
+      title: '多云',
+      temp: '8°',
+      hi: '11°',
+      lo: '3°',
+      feels: '体感温度：6°',
       cond: '多云 · 立体流动云层与柔和天光',
-      screen: 'sunny',
+      aqi: 38,
+      aqiCat: '优',
+      hours: [
+        { t: '现在', i: '☁️', p: '', v: '8°' },
+        { t: '15时', i: '⛅', p: '', v: '10°' },
+        { t: '16时', i: '☁️', p: '', v: '9°' },
+        { t: '17时', i: '☁️', p: '', v: '7°' },
+        { t: '18时', i: '☁️', p: '', v: '6°' },
+      ],
+      days: [
+        { l: '今天', i: '☁️', lo: '3°', hi: '11°', f0: 22, fw: 48, c: '#55C2F5,#8BD86A' },
+        { l: '周日', i: '⛅', lo: '4°', hi: '12°', f0: 28, fw: 52, c: '#55C2F5,#8BD86A' },
+        { l: '周一', i: '☀️', lo: '2°', hi: '13°', f0: 18, fw: 62, c: '#55C2F5,#FFD60A' },
+      ],
       palette: [[121, 136, 154], [140, 156, 173], [162, 177, 191]],
       cloudColor: [224, 230, 236],
       cloudAlpha: 0.46,
@@ -34,12 +62,26 @@
       godRays: 0.45,
     },
     rain: {
-      city: '浦东新区',
-      temp: '5°',
+      title: '小雨',
+      temp: '6°',
       hi: '8°',
       lo: '4°',
+      feels: '体感温度：2°',
       cond: '小雨 · 流动云层、斜雨与玻璃水珠',
-      screen: 'rain',
+      aqi: 21,
+      aqiCat: '优',
+      hours: [
+        { t: '现在', i: '🌧', p: '90%', v: '6°' },
+        { t: '15时', i: '🌧', p: '85%', v: '6°' },
+        { t: '16时', i: '🌧', p: '80%', v: '5°' },
+        { t: '16:54', i: '🌇', p: '', v: '日落' },
+        { t: '18时', i: '🌧', p: '70%', v: '5°' },
+      ],
+      days: [
+        { l: '今天', i: '🌧', lo: '4°', hi: '8°', f0: 36, fw: 28, c: '#55C2F5,#6AD0C2' },
+        { l: '周日', i: '🌧', lo: '2°', hi: '7°', f0: 24, fw: 32, c: '#49A4F5,#55C2F5' },
+        { l: '周一', i: '☁️', lo: '1°', hi: '9°', f0: 18, fw: 44, c: '#49A4F5,#8BD86A' },
+      ],
       palette: [[86, 98, 114], [91, 106, 126], [82, 98, 119]],
       cloudColor: [188, 196, 206],
       cloudAlpha: 0.50,
@@ -50,12 +92,26 @@
       godRays: 0.75,
     },
     night: {
-      city: '北京市',
+      title: '晴夜',
       temp: '-2°',
       hi: '0°',
       lo: '-7°',
+      feels: '体感温度：-5°',
       cond: '晴夜 · 闪烁星河与月色光晕',
-      screen: 'details',
+      aqi: 32,
+      aqiCat: '优',
+      hours: [
+        { t: '现在', i: '🌙', p: '', v: '-2°' },
+        { t: '22时', i: '🌙', p: '', v: '-3°' },
+        { t: '23时', i: '🌙', p: '', v: '-4°' },
+        { t: '0时', i: '🌙', p: '', v: '-5°' },
+        { t: '1时', i: '🌙', p: '', v: '-6°' },
+      ],
+      days: [
+        { l: '今天', i: '🌙', lo: '-7°', hi: '0°', f0: 14, fw: 46, c: '#5E5CE6,#3D7BF7,#55C2F5' },
+        { l: '周日', i: '☀️', lo: '-6°', hi: '2°', f0: 20, fw: 50, c: '#3D7BF7,#55C2F5' },
+        { l: '周一', i: '⛅', lo: '-4°', hi: '4°', f0: 32, fw: 52, c: '#3D7BF7,#55C2F5' },
+      ],
       palette: [[7, 14, 30], [15, 28, 56], [28, 46, 82]],
       cloudColor: [84, 102, 134],
       cloudAlpha: 0.22,
@@ -66,12 +122,26 @@
       godRays: 0,
     },
     snow: {
-      city: '哈尔滨',
+      title: '中雪',
       temp: '-9°',
       hi: '-6°',
       lo: '-16°',
+      feels: '体感温度：-14°',
       cond: '中雪 · 景深飘雪与冷灰云幕',
-      screen: 'cities',
+      aqi: 18,
+      aqiCat: '优',
+      hours: [
+        { t: '现在', i: '❄️', p: '90%', v: '-9°' },
+        { t: '15时', i: '❄️', p: '85%', v: '-10°' },
+        { t: '16时', i: '❄️', p: '80%', v: '-11°' },
+        { t: '17时', i: '🌨', p: '65%', v: '-12°' },
+        { t: '18时', i: '☁️', p: '30%', v: '-14°' },
+      ],
+      days: [
+        { l: '今天', i: '❄️', lo: '-16°', hi: '-6°', f0: 12, fw: 50, c: '#5E5CE6,#3D7BF7' },
+        { l: '周日', i: '❄️', lo: '-18°', hi: '-8°', f0: 4, fw: 48, c: '#5E5CE6,#3D7BF7' },
+        { l: '周一', i: '⛅', lo: '-15°', hi: '-5°', f0: 18, fw: 52, c: '#5E5CE6,#55C2F5' },
+      ],
       palette: [[112, 126, 144], [134, 149, 168], [158, 173, 188]],
       cloudColor: [228, 234, 242],
       cloudAlpha: 0.42,
@@ -84,12 +154,10 @@
   };
 
   const SCREENS = {
-    sunny: { src: 'images/sunny.png', alt: '晴日大理 · 日轮与 22° 日晕动效' },
-    rain: { src: 'images/rain.png', alt: '阴雨浦东 · 流动云层与雨滴玻璃卡片' },
     map: { src: 'images/map.png', alt: '全屏降水雷达与 12 小时时间轴' },
     widget: { src: 'images/widget.png', alt: 'iOS 风格桌面天气小组件' },
+    details: { src: 'images/details.png', alt: '风罗盘、写实 3D 月相、日落与紫外线' },
     cities: { src: 'images/cities.png', alt: '城市动态卡片列表与搜索' },
-    details: { src: 'images/details.png', alt: '风罗盘、月相、日落与紫外线卡片' },
   };
 
   let currentSky = 'sunny';
@@ -108,10 +176,12 @@
     godRays: 0,
   };
 
-  // ------------------------------------------------------------ 实时天空 Canvas
+  // ------------------------------------------------------------ 实时天空 Canvas（整页 + 手机内同步）
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
-  let W = 0, H = 0, DPR = 1;
+  const pCanvas = document.getElementById('phone-sky-canvas');
+  const pCtx = pCanvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1, PW = 288, PH = 640;
 
   const cloudSprites = Array.from({ length: 4 }, (_, k) => {
     const oc = document.createElement('canvas');
@@ -150,36 +220,16 @@
 
   const drops = Array.from({ length: 170 }, () => {
     const d = Math.random();
-    return {
-      x: Math.random() * 1.2 - 0.1,
-      y: Math.random(),
-      speed: 0.55 + d * 0.75,
-      len: 14 + d * 24,
-      alpha: 0.12 + d * 0.28,
-      w: 0.7 + d * 0.7,
-    };
+    return { x: Math.random() * 1.2 - 0.1, y: Math.random(), speed: 0.55 + d * 0.75, len: 14 + d * 24, alpha: 0.12 + d * 0.28, w: 0.7 + d * 0.7 };
   });
 
   const flakes = Array.from({ length: 110 }, () => {
     const d = Math.random();
-    return {
-      x: Math.random(),
-      y: Math.random(),
-      speed: 0.035 + d * 0.065,
-      r: 1.2 + d * 2.8,
-      alpha: 0.40 + d * 0.50,
-      sway: 10 + Math.random() * 20,
-      phase: Math.random() * Math.PI * 2,
-    };
+    return { x: Math.random(), y: Math.random(), speed: 0.035 + d * 0.065, r: 1.2 + d * 2.8, alpha: 0.40 + d * 0.50, sway: 10 + Math.random() * 20, phase: Math.random() * Math.PI * 2 };
   });
 
   const stars = Array.from({ length: 140 }, () => ({
-    x: Math.random(),
-    y: Math.random() * 0.75,
-    r: 0.6 + Math.random() * 1.3,
-    alpha: 0.35 + Math.random() * 0.65,
-    freq: 0.5 + Math.random() * 1.8,
-    phase: Math.random() * Math.PI * 2,
+    x: Math.random(), y: Math.random() * 0.75, r: 0.6 + Math.random() * 1.3, alpha: 0.35 + Math.random() * 0.65, freq: 0.5 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2,
   }));
 
   function resize() {
@@ -189,6 +239,13 @@
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const rect = pCanvas.getBoundingClientRect();
+    PW = Math.max(1, rect.width || 288);
+    PH = Math.max(1, rect.height || 640);
+    pCanvas.width = Math.round(PW * DPR);
+    pCanvas.height = Math.round(PH * DPR);
+    pCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   resize();
   window.addEventListener('resize', resize);
@@ -197,67 +254,114 @@
   let t = 0;
   let lastTs = performance.now();
 
-  function drawSun(time, strength) {
+  function drawSunOn(g, w, h, time, strength, sxRatio, syPx) {
     if (strength <= 0.01) return;
-    const sx = W * (0.76 + 0.006 * Math.sin(time * 0.17));
-    const sy = Math.min(H * 0.14, 130) + 6 * Math.cos(time * 0.13);
+    const sx = w * (sxRatio + 0.006 * Math.sin(time * 0.17));
+    const sy = syPx + 4 * Math.cos(time * 0.13);
     const breath = 0.94 + 0.06 * Math.sin(time * 0.7);
-    const base = Math.min(W, 920);
+    const base = Math.min(w, 920);
 
-    const skyGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 0.85);
+    const skyGlow = g.createRadialGradient(sx, sy, 0, sx, sy, base * 0.88);
     skyGlow.addColorStop(0, `rgba(255,255,255,${0.48 * strength})`);
     skyGlow.addColorStop(0.25, `rgba(242,248,255,${0.22 * strength})`);
     skyGlow.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = skyGlow;
-    ctx.fillRect(0, 0, W, H);
+    g.fillStyle = skyGlow;
+    g.fillRect(0, 0, w, h);
 
     const ringR = base * 0.36;
     const ringW = base * 0.048;
     const maxR = ringR + ringW * 2;
     const stop = r => Math.max(0, Math.min(1, r / maxR));
     const a = 0.15 * strength * breath;
-    const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, maxR);
+    const halo = g.createRadialGradient(sx, sy, 0, sx, sy, maxR);
     halo.addColorStop(stop(ringR - ringW * 1.4), 'rgba(255,255,255,0)');
     halo.addColorStop(stop(ringR - ringW * 0.65), `rgba(255,165,148,${a * 0.65})`);
     halo.addColorStop(stop(ringR - ringW * 0.15), `rgba(255,232,162,${a * 0.70})`);
     halo.addColorStop(stop(ringR + ringW * 0.35), `rgba(182,242,202,${a * 0.55})`);
     halo.addColorStop(stop(ringR + ringW * 0.85), `rgba(156,204,255,${a * 0.50})`);
     halo.addColorStop(stop(ringR + ringW * 1.6), 'rgba(255,255,255,0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(sx, sy, maxR, 0, Math.PI * 2);
-    ctx.fill();
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(sx, sy, maxR, 0, Math.PI * 2);
+    g.fill();
 
-    const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 0.14 * breath);
+    const core = g.createRadialGradient(sx, sy, 0, sx, sy, base * 0.14 * breath);
     core.addColorStop(0, `rgba(255,255,255,${strength})`);
     core.addColorStop(0.24, `rgba(255,254,246,${0.92 * strength})`);
     core.addColorStop(0.55, `rgba(255,250,235,${0.32 * strength})`);
     core.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.arc(sx, sy, base * 0.14 * breath, 0, Math.PI * 2);
-    ctx.fill();
+    g.fillStyle = core;
+    g.beginPath();
+    g.arc(sx, sy, base * 0.14 * breath, 0, Math.PI * 2);
+    g.fill();
+  }
 
-    const cx = W * 0.45, cy = H * 0.48;
-    const dx = cx - sx, dy = cy - sy;
-    const wob = 0.014 * Math.sin(time * 0.35);
-    [
-      [0.44 + wob, 18, 0.13],
-      [0.78 - wob, 34, 0.08],
-      [1.16 + wob, 54, 0.055],
-      [1.52, 16, 0.10],
-    ].forEach(([f, r, k]) => {
-      const fx = sx + dx * f;
-      const fy = sy + dy * f;
-      const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
-      fg.addColorStop(0, `rgba(255,255,255,${k * strength})`);
-      fg.addColorStop(0.7, `rgba(215,236,255,${k * 0.65 * strength})`);
-      fg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = fg;
-      ctx.beginPath();
-      ctx.arc(fx, fy, r, 0, Math.PI * 2);
-      ctx.fill();
-    });
+  function drawPhoneEffects() {
+    pCtx.clearRect(0, 0, PW, PH);
+    drawSunOn(pCtx, PW, PH, t, live.sun, 0.70, 52);
+
+    if (live.stars > 0.01) {
+      const mx = PW * 0.78, my = 56;
+      const mg = pCtx.createRadialGradient(mx, my, 0, mx, my, 90);
+      mg.addColorStop(0, `rgba(215,232,255,${0.28 * live.stars})`);
+      mg.addColorStop(1, 'rgba(170,202,255,0)');
+      pCtx.fillStyle = mg;
+      pCtx.beginPath();
+      pCtx.arc(mx, my, 90, 0, Math.PI * 2);
+      pCtx.fill();
+      for (let i = 0; i < 55; i++) {
+        const s = stars[i];
+        const a = s.alpha * (0.5 + 0.5 * Math.sin(t * s.freq + s.phase)) * live.stars;
+        pCtx.fillStyle = `rgba(255,255,255,${a})`;
+        pCtx.beginPath();
+        pCtx.arc(s.x * PW, s.y * PH * 0.65, s.r * 0.75, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+    }
+
+    pCtx.save();
+    for (let i = 0; i < 6; i++) {
+      const c = clouds[i];
+      const sp = cloudSprites[c.sp];
+      const cw = c.w * PW * 1.4;
+      const ch = cw * 0.5;
+      const span = PW + cw;
+      const x = (((c.x * PW + t * c.speed * PW) % span) + span) % span - cw;
+      const y = c.y * PH * 0.7 - ch * 0.25;
+      pCtx.globalAlpha = c.alpha * live.cloudAlpha * 0.85;
+      pCtx.drawImage(sp, x, y, cw, ch);
+    }
+    pCtx.restore();
+
+    if (live.rain > 0.01) {
+      pCtx.lineCap = 'round';
+      for (let i = 0; i < 55; i++) {
+        const d = drops[i];
+        const len = d.len * 0.55;
+        const total = PH + len * 2;
+        const y = ((d.y * total + t * d.speed * PH * 0.95) % total) - len;
+        const x = (d.x * PW + y * 0.12) % (PW * 1.1);
+        pCtx.strokeStyle = `rgba(255,255,255,${d.alpha * live.rain})`;
+        pCtx.lineWidth = 0.7;
+        pCtx.beginPath();
+        pCtx.moveTo(x, y);
+        pCtx.lineTo(x + len * 0.12, y + len);
+        pCtx.stroke();
+      }
+    }
+
+    if (live.snow > 0.01) {
+      for (let i = 0; i < 45; i++) {
+        const f = flakes[i];
+        const total = PH + 16;
+        const y = ((f.y * total + t * f.speed * PH) % total) - 8;
+        const x = f.x * PW + Math.sin(t * 0.8 + f.phase) * f.sway * 0.45;
+        pCtx.fillStyle = `rgba(255,255,255,${f.alpha * live.snow})`;
+        pCtx.beginPath();
+        pCtx.arc(x, y, f.r * 0.7, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+    }
   }
 
   function frame(now) {
@@ -288,7 +392,23 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    drawSun(t, live.sun);
+    drawSunOn(ctx, W, H, t, live.sun, 0.76, Math.min(H * 0.14, 130));
+    if (live.sun > 0.01) {
+      const sx = W * 0.76, sy = Math.min(H * 0.14, 130);
+      const dx = W * 0.45 - sx, dy = H * 0.48 - sy;
+      const wob = 0.014 * Math.sin(t * 0.35);
+      [[0.44 + wob, 18, 0.13], [0.78 - wob, 34, 0.08], [1.16 + wob, 54, 0.055], [1.52, 16, 0.10]].forEach(([f, r, amp]) => {
+        const fx = sx + dx * f, fy = sy + dy * f;
+        const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
+        fg.addColorStop(0, `rgba(255,255,255,${amp * live.sun})`);
+        fg.addColorStop(0.7, `rgba(215,236,255,${amp * 0.65 * live.sun})`);
+        fg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(fx, fy, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
 
     if (live.stars > 0.01) {
       const mx = W * 0.80, my = Math.min(H * 0.14, 120);
@@ -387,11 +507,12 @@
       }
     }
 
+    drawPhoneEffects();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  // ------------------------------------------------------------ 场景与手机预览联动
+  // ------------------------------------------------------------ Hero 与手机画面实时同步
   const heroLoc = document.getElementById('hero-loc');
   const heroLocText = document.getElementById('hero-loc-text');
   const heroTemp = document.getElementById('hero-temp');
@@ -399,50 +520,98 @@
   const heroLo = document.getElementById('hero-lo');
   const heroCond = document.getElementById('hero-cond');
   const phoneImg = document.getElementById('hero-phone-img');
+  const livePhone = document.getElementById('live-phone');
+  const lpSubloc = document.getElementById('lp-subloc');
+  const lpCity = document.getElementById('lp-city');
+  const lpTemp = document.getElementById('lp-temp');
+  const lpHi = document.getElementById('lp-hi');
+  const lpLo = document.getElementById('lp-lo');
+  const lpFeels = document.getElementById('lp-feels');
+  const lpAqiT = document.getElementById('lp-aqi-t');
+  const lpAqiDot = document.getElementById('lp-aqi-dot');
+  const lpAqiS = document.getElementById('lp-aqi-s');
+  const lpHours = document.getElementById('lp-hours');
+  const lpDaily = document.getElementById('lp-daily');
+  const lpClock = document.getElementById('lp-clock');
+
+  const updateClock = () => {
+    const d = new Date();
+    lpClock.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+  updateClock();
+  setInterval(updateClock, 30000);
 
   function setScreen(key) {
-    const sc = SCREENS[key];
-    if (!sc) return;
-    phoneImg.style.opacity = '0.35';
-    setTimeout(() => {
+    if (key === 'live') {
+      phoneImg.classList.add('hidden');
+    } else {
+      const sc = SCREENS[key];
+      if (!sc) return;
       phoneImg.src = sc.src;
       phoneImg.alt = sc.alt;
-      phoneImg.style.opacity = '1';
-    }, 110);
+      phoneImg.classList.remove('hidden');
+    }
     document.querySelectorAll('.screen-tab').forEach(b => {
       b.classList.toggle('active', b.dataset.screen === key);
     });
   }
 
-  function applyHeroDisplay(info, skyKey, btnKey, syncPhone) {
+  function renderLivePhone(info, skyKey, isLocal) {
+    livePhone.dataset.sky = skyKey;
+    lpSubloc.textContent = isLocal ? '我的位置' : '';
+    // 除定位城市外，不显示城市名
+    lpCity.textContent = isLocal ? info.city : info.title;
+    lpTemp.textContent = info.temp;
+    lpHi.textContent = info.hi;
+    lpLo.textContent = info.lo;
+    lpFeels.textContent = info.feels;
+    const aqi = info.aqi != null ? info.aqi : 24;
+    const cat = info.aqiCat || '优';
+    lpAqiT.textContent = `${aqi} - ${cat}`;
+    lpAqiDot.style.left = `${Math.max(3, Math.min(97, (aqi / 500) * 100))}%`;
+    lpAqiS.textContent = `当前 AQI (CN) 为 ${aqi}。`;
+    lpHours.innerHTML = info.hours.map(h =>
+      `<div class="lp-hcol"><div class="lp-ht">${h.t}</div><div class="lp-hi">${h.i}</div><div class="lp-hp">${h.p}</div><div class="lp-hv">${h.v}</div></div>`
+    ).join('');
+    lpDaily.innerHTML = info.days.map(d =>
+      `<div class="lp-drow"><span>${d.l}</span><span>${d.i}</span><span class="lp-dlo">${d.lo}</span><div class="lp-dtrack"><div class="lp-dfill" style="left:${d.f0}%;width:${d.fw}%;background:linear-gradient(90deg,${d.c})"></div></div><span class="lp-dhi">${d.hi}</span></div>`
+    ).join('');
+  }
+
+  function applyHeroDisplay(info, skyKey, btnKey, isLocal, syncPhone) {
     currentSky = MOODS[skyKey] ? skyKey : 'sunny';
     activeBtn = btnKey;
     document.body.dataset.weather = currentSky;
-    heroLocText.textContent = info.locLabel;
+    // 蓝框位置胶囊：仅定位城市显示，切换晴/雨/夜/雪不显示城市名
+    if (isLocal && info.city) {
+      heroLoc.style.display = 'inline-flex';
+      heroLocText.textContent = info.city;
+    } else {
+      heroLoc.style.display = 'none';
+    }
     heroTemp.textContent = info.temp;
     heroHi.textContent = info.hi;
     heroLo.textContent = info.lo;
     heroCond.textContent = info.cond;
+    renderLivePhone(info, currentSky, isLocal);
     document.querySelectorAll('.mood-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mood === activeBtn);
     });
-    if (syncPhone && info.screen) setScreen(info.screen);
+    if (syncPhone) setScreen('live');
   }
 
   function setMood(mood, syncPhone = true) {
     if (mood === 'local' && localWeather) {
-      applyHeroDisplay(localWeather, localWeather.sky, 'local', syncPhone);
+      applyHeroDisplay(localWeather, localWeather.sky, 'local', true, syncPhone);
       return;
     }
     const m = MOODS[mood];
     if (!m) return;
-    applyHeroDisplay(
-      { locLabel: m.city, temp: m.temp, hi: m.hi, lo: m.lo, cond: m.cond, screen: m.screen },
-      mood,
-      mood,
-      syncPhone,
-    );
+    applyHeroDisplay(m, mood, mood, false, syncPhone);
   }
+
+  // 初始化默认视图
+  setMood('sunny', true);
 
   document.querySelectorAll('.mood-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -625,10 +794,7 @@
 
   async function initIpWeather() {
     const loc = await detectIpLocation();
-    if (!loc) {
-      if (!userSwitched) setMood('sunny', false);
-      return;
-    }
+    if (!loc) return;
     try {
       const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat.toFixed(4)}&longitude=${loc.lon.toFixed(4)}` +
         '&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
@@ -652,31 +818,15 @@
       const hi = Math.round(daily.temperature_2m_max[0]);
       const lo = Math.round(daily.temperature_2m_min[0]);
       const condText = wmoText(cur.weather_code);
-      const screen = sky === 'rain' ? 'rain' : (sky === 'snow' ? 'cities' : (sky === 'night' ? 'details' : 'sunny'));
+      const aq = aqRes && aqRes.current ? cnAqi(aqRes.current) : null;
 
-      localWeather = {
-        city: loc.city,
-        locLabel: loc.city,
-        temp: `${temp}°`,
-        hi: `${hi}°`,
-        lo: `${lo}°`,
-        cond: `${condText} · 体感温度 ${feels}°`,
-        sky,
-        screen,
-      };
-
-      document.querySelectorAll('.mood-btn[data-mood="local"]').forEach(b => {
-        b.style.display = 'inline-flex';
-        b.textContent = `📍 ${loc.city}`;
-      });
-      heroLoc.classList.add('clickable');
-
+      // 整理逐小时数据
       const hr = fcRes.hourly;
+      const next7 = [];
       if (hr && hr.time && hr.time.length) {
         const curTime = cur.time.slice(0, 13);
         let startIdx = hr.time.findIndex(ts => ts.slice(0, 13) >= curTime);
         if (startIdx < 0) startIdx = 0;
-        const next7 = [];
         for (let i = 0; i < 7 && startIdx + i < hr.time.length; i++) {
           const idx = startIdx + i;
           const hCode = i === 0 ? cur.weather_code : hr.weather_code[idx];
@@ -696,48 +846,79 @@
             gust: `${Math.round(wg / 3.6)}m/s`,
           });
         }
-        if (next7.length) {
-          hourlyData = next7;
-          renderHourly(hourlyMode);
-        }
       }
 
-      if (daily.time && daily.time.length >= 4 && dailyMini) {
-        const days = daily.time.slice(0, 4).map((ds, i) => ({
+      // 整理多日数据
+      const dayItems = [];
+      let allLo = 0, allHi = 10;
+      if (daily.time && daily.time.length >= 3) {
+        const rawDays = daily.time.slice(0, 4).map((ds, i) => ({
           label: i === 0 ? '今天' : ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(ds + 'T12:00:00').getDay()],
           icon: wmoEmoji(daily.weather_code[i], true),
           lo: daily.temperature_2m_min[i],
           hi: daily.temperature_2m_max[i],
         }));
-        const allLo = Math.min(...days.map(d => d.lo));
-        const allHi = Math.max(...days.map(d => d.hi));
+        allLo = Math.min(...rawDays.map(d => d.lo));
+        allHi = Math.max(...rawDays.map(d => d.hi));
         const span = Math.max(1, allHi - allLo);
-        dailyMini.innerHTML = days.map((d, i) => {
+        rawDays.forEach(d => {
           const left = ((d.lo - allLo) / span) * 100;
           const width = Math.max(10, ((d.hi - d.lo) / span) * 100);
-          const dot = i === 0 ? `<div class="temp-dot" style="left:${Math.max(left, Math.min(left + width, ((cur.temperature_2m - allLo) / span) * 100)).toFixed(1)}%"></div>` : '';
+          dayItems.push({
+            l: d.label, i: d.icon, lo: `${Math.round(d.lo)}°`, hi: `${Math.round(d.hi)}°`,
+            f0: left.toFixed(1), fw: width.toFixed(1), c: `${tempHex(d.lo)},${tempHex(d.hi)}`,
+            rawLo: d.lo, rawHi: d.hi,
+          });
+        });
+      }
+
+      localWeather = {
+        city: loc.city,
+        title: condText,
+        temp: `${temp}°`,
+        hi: `${hi}°`,
+        lo: `${lo}°`,
+        feels: `体感温度：${feels}°`,
+        cond: `${condText} · 体感温度 ${feels}°`,
+        sky,
+        aqi: aq ? aq.aqi : 24,
+        aqiCat: aq ? aq.cat : '优',
+        hours: next7.slice(0, 5).map(h => ({ t: h.time, i: h.icon, p: h.pop, v: h.temp })),
+        days: dayItems.slice(0, 3),
+      };
+
+      document.querySelectorAll('.mood-btn[data-mood="local"]').forEach(b => {
+        b.style.display = 'inline-flex';
+        b.textContent = `📍 ${loc.city}`;
+      });
+      heroLoc.classList.add('clickable');
+
+      if (next7.length) {
+        hourlyData = next7;
+        renderHourly(hourlyMode);
+      }
+
+      if (dayItems.length && dailyMini) {
+        const span = Math.max(1, allHi - allLo);
+        dailyMini.innerHTML = dayItems.map((d, i) => {
+          const dot = i === 0 ? `<div class="temp-dot" style="left:${Math.max(Number(d.f0), Math.min(Number(d.f0) + Number(d.fw), ((cur.temperature_2m - allLo) / span) * 100)).toFixed(1)}%"></div>` : '';
           return `<div class="d-row">
-            <span>${d.label}</span><span>${d.icon}</span><span class="d-lo">${Math.round(d.lo)}°</span>
-            <div class="temp-track"><div class="temp-fill" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background:linear-gradient(90deg,${tempHex(d.lo)},${tempHex(d.hi)})"></div>${dot}</div>
-            <span class="d-hi">${Math.round(d.hi)}°</span>
+            <span>${d.l}</span><span>${d.i}</span><span class="d-lo">${d.lo}</span>
+            <div class="temp-track"><div class="temp-fill" style="left:${d.f0}%;width:${d.fw}%;background:linear-gradient(90deg,${d.c})"></div>${dot}</div>
+            <span class="d-hi">${d.hi}</span>
           </div>`;
         }).join('');
       }
 
-      if (aqRes && aqRes.current) {
-        const aq = cnAqi(aqRes.current);
-        if (aq) {
-          const aqiVal = document.getElementById('aqi-val');
-          const aqiDot = document.getElementById('aqi-dot');
-          if (aqiVal) aqiVal.textContent = `${aq.aqi} - ${aq.cat}`;
-          if (aqiDot) aqiDot.style.left = `${Math.max(2, Math.min(98, (aq.aqi / 500) * 100))}%`;
-        }
+      if (aq) {
+        const aqiVal = document.getElementById('aqi-val');
+        const aqiDot = document.getElementById('aqi-dot');
+        if (aqiVal) aqiVal.textContent = `${aq.aqi} - ${aq.cat}`;
+        if (aqiDot) aqiDot.style.left = `${Math.max(2, Math.min(98, (aq.aqi / 500) * 100))}%`;
       }
 
       if (!userSwitched) setMood('local', true);
-    } catch (_) {
-      if (!userSwitched) setMood('sunny', false);
-    }
+    } catch (_) {}
   }
   initIpWeather();
 
