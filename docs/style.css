@@ -43,6 +43,27 @@ body[data-weather="cloudy"] {
   --accent: #D7E6F5;
 }
 
+body[data-weather="thunder"] {
+  --card-bg: rgba(26, 32, 46, 0.56);
+  --card-bg-strong: rgba(18, 24, 36, 0.70);
+  --card-border: rgba(168, 198, 255, 0.22);
+  --accent: #9EC5FF;
+}
+
+body[data-weather="fog"] {
+  --card-bg: rgba(96, 106, 118, 0.44);
+  --card-bg-strong: rgba(80, 90, 102, 0.56);
+  --card-border: rgba(255, 255, 255, 0.28);
+  --accent: #EEF3F8;
+}
+
+body[data-weather="hail"] {
+  --card-bg: rgba(44, 58, 76, 0.50);
+  --card-bg-strong: rgba(34, 46, 62, 0.64);
+  --card-border: rgba(200, 232, 255, 0.26);
+  --accent: #A8E4FF;
+}
+
 .hero-loc.clickable {
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -158,16 +179,17 @@ body {
   appearance: none;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.80);
+  color: rgba(255, 255, 255, 0.82);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 5px 9px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  white-space: nowrap;
   transition: background 0.25s ease, color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -231,8 +253,10 @@ body {
   transition: background 0.6s ease, border-color 0.6s ease, transform 0.3s ease;
 }
 
-/* 雨天模式：卡片玻璃表面水珠质感 */
-body[data-weather="rain"] .wcard::after {
+/* 雨 / 雷 / 雹模式：卡片玻璃表面水珠质感 */
+body[data-weather="rain"] .wcard::after,
+body[data-weather="thunder"] .wcard::after,
+body[data-weather="hail"] .wcard::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -511,6 +535,35 @@ body[data-weather="rain"] .wcard::after {
 }
 .live-phone[data-sky="snow"] {
   background: linear-gradient(180deg, #748396 0%, #8A99AC 55%, #A3B1C0 100%);
+}
+.live-phone[data-sky="thunder"] {
+  background: linear-gradient(180deg, #272E3B 0%, #343E4F 55%, #414D61 100%);
+}
+.live-phone[data-sky="fog"] {
+  background: linear-gradient(180deg, #8A949E 0%, #9FA8B2 55%, #B5BDC6 100%);
+}
+.live-phone[data-sky="hail"] {
+  background: linear-gradient(180deg, #435163 0%, #526378 55%, #62758C 100%);
+}
+
+/* 滚入动画 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 手机柔和悬浮与 3D 视差 */
+.phone-stage {
+  perspective: 1100px;
+}
+.phone-frame {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 #phone-sky-canvas {
