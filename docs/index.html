@@ -21,6 +21,7 @@
         </a>
 
         <div class="weather-switcher" role="group" aria-label="切换页面天空动效">
+          <button class="mood-btn" data-mood="local" type="button" style="display:none">📍 本地</button>
           <button class="mood-btn active" data-mood="sunny" type="button">☀ 晴</button>
           <button class="mood-btn" data-mood="rain" type="button">🌧 雨</button>
           <button class="mood-btn" data-mood="night" type="button">🌙 夜</button>
@@ -46,17 +47,18 @@
           <div>
             <!-- 移动端天气场景切换 -->
             <div class="weather-switcher mobile-moods" role="group" aria-label="切换天气场景">
+              <button class="mood-btn" data-mood="local" type="button" style="display:none">📍 本地</button>
               <button class="mood-btn active" data-mood="sunny" type="button">☀ 晴</button>
               <button class="mood-btn" data-mood="rain" type="button">🌧 雨</button>
               <button class="mood-btn" data-mood="night" type="button">🌙 夜</button>
               <button class="mood-btn" data-mood="snow" type="button">❄ 雪</button>
             </div>
 
-            <div class="hero-loc">
+            <div class="hero-loc" id="hero-loc" title="点击切回当前 IP 实时天气">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21 3L3 10.5l7.5 1.5L12 19.5 21 3z"/>
               </svg>
-              <span id="hero-loc-text">大理市 · Android 原生复刻</span>
+              <span id="hero-loc-text">正在根据 IP 获取当地天气…</span>
             </div>
 
             <div class="hero-weather-head">
@@ -143,7 +145,7 @@
 
             <div class="hourly-strip" id="hourly-strip"></div>
 
-            <div class="daily-mini" aria-label="10日预报温度区间示意">
+            <div class="daily-mini" id="daily-mini" aria-label="多日预报温度区间示意">
               <div class="d-row">
                 <span>今天</span><span>🌧</span><span class="d-lo">4°</span>
                 <div class="temp-track"><div class="temp-fill" style="left:36%;width:32%;background:linear-gradient(90deg,#55C2F5,#76D1AA)"></div><div class="temp-dot" style="left:46%"></div></div>
@@ -173,8 +175,8 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg>
               空气质量 · 气象细节
             </div>
-            <div class="aqi-val">26 - 优</div>
-            <div class="aqi-bar"><div class="aqi-dot"></div></div>
+            <div class="aqi-val" id="aqi-val">26 - 优</div>
+            <div class="aqi-bar"><div class="aqi-dot" id="aqi-dot"></div></div>
             <p class="card-text">按中国 HJ 633-2012 国标计算 AQI 与首要污染物。向下滚动即可一览完整气象面板，且卡片在吸顶线处自然固定标题并平滑折叠。</p>
             <div class="mini-metrics">
               <div class="mini-metric"><b>🧭 风与阵风罗盘</b><span>蒲福风级 · 实时风向指针</span></div>

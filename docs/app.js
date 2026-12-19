@@ -3,6 +3,7 @@
   const MOODS = {
     sunny: {
       city: '大理市',
+      tag: '示例晴日',
       temp: '14°',
       hi: '15°',
       lo: '4°',
@@ -17,8 +18,26 @@
       sun: 1,
       godRays: 0,
     },
+    cloudy: {
+      city: '北京市',
+      tag: '多云',
+      temp: '6°',
+      hi: '9°',
+      lo: '1°',
+      cond: '多云 · 立体流动云层与柔和天光',
+      screen: 'sunny',
+      palette: [[121, 136, 154], [140, 156, 173], [162, 177, 191]],
+      cloudColor: [224, 230, 236],
+      cloudAlpha: 0.46,
+      rain: 0,
+      snow: 0,
+      stars: 0,
+      sun: 0.18,
+      godRays: 0.45,
+    },
     rain: {
       city: '浦东新区',
+      tag: '示例阴雨',
       temp: '5°',
       hi: '8°',
       lo: '4°',
@@ -35,6 +54,7 @@
     },
     night: {
       city: '北京市',
+      tag: '示例晴夜',
       temp: '-2°',
       hi: '0°',
       lo: '-7°',
@@ -51,6 +71,7 @@
     },
     snow: {
       city: '哈尔滨',
+      tag: '示例降雪',
       temp: '-9°',
       hi: '-6°',
       lo: '-16°',
@@ -76,7 +97,11 @@
     details: { src: 'images/details.png', alt: '风罗盘、月相、日落与紫外线卡片' },
   };
 
-  let currentMood = 'sunny';
+  let currentSky = 'sunny';
+  let activeBtn = 'sunny';
+  let userSwitched = false;
+  let localWeather = null;
+
   const live = {
     palette: MOODS.sunny.palette.map(c => [...c]),
     cloudColor: [...MOODS.sunny.cloudColor],
@@ -93,7 +118,6 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   let W = 0, H = 0, DPR = 1;
 
-  // 预渲染柔和云团贴图
   const cloudSprites = Array.from({ length: 4 }, (_, k) => {
     const oc = document.createElement('canvas');
     oc.width = 480;
@@ -185,7 +209,6 @@
     const breath = 0.94 + 0.06 * Math.sin(time * 0.7);
     const base = Math.min(W, 920);
 
-    // 宽域天光
     const skyGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 0.85);
     skyGlow.addColorStop(0, `rgba(255,255,255,${0.48 * strength})`);
     skyGlow.addColorStop(0.25, `rgba(242,248,255,${0.22 * strength})`);
@@ -193,7 +216,6 @@
     ctx.fillStyle = skyGlow;
     ctx.fillRect(0, 0, W, H);
 
-    // 22° 彩虹日晕
     const ringR = base * 0.36;
     const ringW = base * 0.048;
     const maxR = ringR + ringW * 2;
@@ -211,7 +233,6 @@
     ctx.arc(sx, sy, maxR, 0, Math.PI * 2);
     ctx.fill();
 
-    // 过曝日轮核心
     const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 0.14 * breath);
     core.addColorStop(0, `rgba(255,255,255,${strength})`);
     core.addColorStop(0.24, `rgba(255,254,246,${0.92 * strength})`);
@@ -222,7 +243,6 @@
     ctx.arc(sx, sy, base * 0.14 * breath, 0, Math.PI * 2);
     ctx.fill();
 
-    // 沿轴线分布的镜头光斑
     const cx = W * 0.45, cy = H * 0.48;
     const dx = cx - sx, dy = cy - sy;
     const wob = 0.014 * Math.sin(time * 0.35);
@@ -250,7 +270,7 @@
     lastTs = now;
     t += dt;
 
-    const target = MOODS[currentMood];
+    const target = MOODS[currentSky] || MOODS.sunny;
     const k = Math.min(1, dt * 3.6);
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
@@ -265,7 +285,6 @@
     live.sun = lerp(live.sun, target.sun, k);
     live.godRays = lerp(live.godRays, target.godRays, k);
 
-    // 背景渐变天空
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     const rgb = c => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
     bg.addColorStop(0, rgb(live.palette[0]));
@@ -274,10 +293,8 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 太阳 / 日晕 / 光斑
     drawSun(t, live.sun);
 
-    // 星空 & 月光
     if (live.stars > 0.01) {
       const mx = W * 0.80, my = Math.min(H * 0.14, 120);
       const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 240);
@@ -296,7 +313,6 @@
         ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
-      // 偶发流星
       const cycle = t % 9;
       if (cycle < 0.7) {
         const p = cycle / 0.7;
@@ -314,7 +330,6 @@
       }
     }
 
-    // 漂移云层
     ctx.save();
     for (const c of clouds) {
       const sp = cloudSprites[c.sp];
@@ -328,7 +343,6 @@
     }
     ctx.restore();
 
-    // 丁达尔光束（阴雨/雪）
     if (live.godRays > 0.02) {
       for (let i = 0; i < 5; i++) {
         const x0 = W * (0.36 + i * 0.11) + W * 0.025 * Math.sin(t * 0.09 + i * 1.3);
@@ -351,7 +365,6 @@
       }
     }
 
-    // 斜雨
     if (live.rain > 0.01) {
       ctx.lineCap = 'round';
       for (const d of drops) {
@@ -367,7 +380,6 @@
       }
     }
 
-    // 飘雪
     if (live.snow > 0.01) {
       for (const f of flakes) {
         const total = H + 24;
@@ -385,7 +397,8 @@
   requestAnimationFrame(frame);
 
   // ------------------------------------------------------------ 场景与手机预览联动
-  const heroLoc = document.getElementById('hero-loc-text');
+  const heroLoc = document.getElementById('hero-loc');
+  const heroLocText = document.getElementById('hero-loc-text');
   const heroTemp = document.getElementById('hero-temp');
   const heroHi = document.getElementById('hero-hi');
   const heroLo = document.getElementById('hero-lo');
@@ -406,32 +419,54 @@
     });
   }
 
-  function setMood(mood, syncPhone = true) {
-    if (!MOODS[mood]) return;
-    currentMood = mood;
-    document.body.dataset.weather = mood;
-    const m = MOODS[mood];
-    heroLoc.textContent = `${m.city} · Android 原生复刻`;
-    heroTemp.textContent = m.temp;
-    heroHi.textContent = m.hi;
-    heroLo.textContent = m.lo;
-    heroCond.textContent = m.cond;
+  function applyHeroDisplay(info, skyKey, btnKey, syncPhone) {
+    currentSky = MOODS[skyKey] ? skyKey : 'sunny';
+    activeBtn = btnKey;
+    document.body.dataset.weather = currentSky;
+    heroLocText.textContent = info.locLabel;
+    heroTemp.textContent = info.temp;
+    heroHi.textContent = info.hi;
+    heroLo.textContent = info.lo;
+    heroCond.textContent = info.cond;
     document.querySelectorAll('.mood-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.mood === mood);
+      b.classList.toggle('active', b.dataset.mood === activeBtn);
     });
-    if (syncPhone) setScreen(m.screen);
+    if (syncPhone && info.screen) setScreen(info.screen);
+  }
+
+  function setMood(mood, syncPhone = true) {
+    if (mood === 'local' && localWeather) {
+      applyHeroDisplay(localWeather, localWeather.sky, 'local', syncPhone);
+      return;
+    }
+    const m = MOODS[mood];
+    if (!m) return;
+    applyHeroDisplay(
+      { locLabel: `${m.city} · ${m.tag}`, temp: m.temp, hi: m.hi, lo: m.lo, cond: m.cond, screen: m.screen },
+      mood,
+      mood,
+      syncPhone,
+    );
   }
 
   document.querySelectorAll('.mood-btn').forEach(btn => {
-    btn.addEventListener('click', () => setMood(btn.dataset.mood, true));
+    btn.addEventListener('click', () => {
+      userSwitched = true;
+      setMood(btn.dataset.mood, true);
+    });
+  });
+
+  heroLoc.addEventListener('click', () => {
+    if (localWeather) setMood('local', true);
   });
 
   document.querySelectorAll('.screen-tab').forEach(btn => {
     btn.addEventListener('click', () => setScreen(btn.dataset.screen));
   });
 
-  // ------------------------------------------------------------ 互动逐小时 / 10日三视图卡片
-  const HOURLY_DATA = [
+  // ------------------------------------------------------------ 互动逐小时 / 多日三视图卡片
+  let hourlyMode = 'weather';
+  let hourlyData = [
     { time: '现在', icon: '🌧', pop: '100%', temp: '5°', bar: 42, wind: '3级', gust: '10m/s' },
     { time: '16时', icon: '🌧', pop: '100%', temp: '5°', bar: 52, wind: '3级', gust: '11m/s' },
     { time: '16:54', icon: '🌇', pop: '', temp: '日落', bar: 0, wind: '🌇', gust: '日落', event: true },
@@ -444,11 +479,13 @@
   const hourlyStrip = document.getElementById('hourly-strip');
   const hourlyTitle = document.getElementById('hourly-title');
   const hourlySub = document.getElementById('hourly-sub');
+  const dailyMini = document.getElementById('daily-mini');
 
   function renderHourly(mode) {
+    hourlyMode = mode;
     if (mode === 'weather') {
       hourlyTitle.textContent = '天气状况';
-      hourlySub.textContent = '气温 (°C) · 逐小时与日出日落';
+      hourlySub.textContent = localWeather ? `${localWeather.city}实时逐小时预报 · 气温 (°C)` : '气温 (°C) · 逐小时与日出日落';
     } else if (mode === 'precip') {
       hourlyTitle.textContent = '降水';
       hourlySub.textContent = '强度 · 降雨概率与 10 日逐时雨柱联动';
@@ -456,7 +493,7 @@
       hourlyTitle.textContent = '风';
       hourlySub.textContent = '风速（级）· 阵风与 10 日风速折线联动';
     }
-    hourlyStrip.innerHTML = HOURLY_DATA.map(h => {
+    hourlyStrip.innerHTML = hourlyData.map(h => {
       if (mode === 'weather') {
         return `<div class="h-cell">
           <div class="h-time">${h.time}</div>
@@ -481,6 +518,230 @@
   }
   renderHourly('weather');
   document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => renderHourly(b.dataset.mode)));
+
+  // ------------------------------------------------------------ 首次进入按 IP 自动显示当地实时天气
+  function wmoText(code) {
+    if (code === 0) return '晴朗';
+    if (code === 1) return '大部晴朗';
+    if (code === 2) return '局部多云';
+    if (code === 3) return '多云';
+    if (code === 45 || code === 48) return '有雾';
+    if (code >= 51 && code <= 57) return '毛毛雨';
+    if (code === 61 || code === 80) return '小雨';
+    if (code === 63 || code === 81) return '中雨';
+    if (code === 65 || code === 82) return '大雨';
+    if (code === 66 || code === 67) return '冻雨';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '降雪';
+    if (code >= 95) return '雷雨';
+    return '多云';
+  }
+
+  function wmoEmoji(code, isDay) {
+    if (code === 0 || code === 1) return isDay ? '☀️' : '🌙';
+    if (code === 2) return isDay ? '⛅' : '☁️';
+    if (code === 3) return '☁️';
+    if (code === 45 || code === 48) return '🌫';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️';
+    if (code >= 95) return '⛈';
+    if (code >= 51 && code <= 82) return '🌧';
+    return '☁️';
+  }
+
+  function wmoToSky(code, isDay) {
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
+    if (!isDay) return 'night';
+    if (code === 3 || code === 45 || code === 48) return 'cloudy';
+    return 'sunny';
+  }
+
+  function windLevel(kmh) {
+    const th = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
+    let lv = 0;
+    for (const v of th) if (kmh >= v) lv++;
+    return lv;
+  }
+
+  function cnAqi(cur) {
+    const I = [0, 50, 100, 150, 200, 300, 400, 500];
+    const iaqi = (v, bp) => {
+      if (v == null || Number.isNaN(v) || v < 0) return -1;
+      for (let i = 1; i < bp.length; i++) {
+        if (v <= bp[i]) return ((I[i] - I[i - 1]) / (bp[i] - bp[i - 1])) * (v - bp[i - 1]) + I[i - 1];
+      }
+      return 500;
+    };
+    const vals = [
+      iaqi(cur.pm2_5, [0, 35, 75, 115, 150, 250, 350, 500]),
+      iaqi(cur.pm10, [0, 50, 150, 250, 350, 420, 500, 600]),
+      iaqi(cur.ozone, [0, 160, 200, 300, 400, 800, 1000, 1200]),
+      iaqi(cur.nitrogen_dioxide, [0, 100, 200, 700, 1200, 2340, 3090, 3840]),
+      iaqi(cur.sulphur_dioxide, [0, 150, 500, 650, 800, 1600, 2100, 2620]),
+      iaqi(cur.carbon_monoxide != null ? cur.carbon_monoxide / 1000 : -1, [0, 5, 10, 35, 60, 90, 120, 150]),
+    ].filter(x => x >= 0);
+    if (!vals.length) return null;
+    const aqi = Math.round(Math.max(...vals));
+    const cat = aqi <= 50 ? '优' : aqi <= 100 ? '良' : aqi <= 150 ? '轻度污染' : aqi <= 200 ? '中度污染' : aqi <= 300 ? '重度污染' : '严重污染';
+    return { aqi, cat };
+  }
+
+  function tempHex(c) {
+    if (c <= 0) return '#3D7BF7';
+    if (c <= 8) return '#55C2F5';
+    if (c <= 16) return '#8BD86A';
+    if (c <= 24) return '#FFD60A';
+    if (c <= 30) return '#FF9F0A';
+    return '#FF453A';
+  }
+
+  async function detectIpLocation() {
+    try {
+      const r = await fetch('https://ipwho.is/?lang=zh-CN');
+      const d = await r.json();
+      if (d && d.success !== false && typeof d.latitude === 'number') {
+        const rawCity = (d.city || '').trim();
+        const rawRegion = (d.region || '').trim();
+        const city = (rawRegion && rawCity && rawRegion.startsWith(rawCity) && rawRegion.endsWith('市'))
+          ? rawRegion
+          : (rawCity || rawRegion || d.country || '当前位置');
+        return { city, lat: d.latitude, lon: d.longitude };
+      }
+    } catch (_) {}
+    try {
+      const r = await fetch('https://get.geojs.io/v1/ip/geo.json');
+      const d = await r.json();
+      const lat = parseFloat(d.latitude);
+      const lon = parseFloat(d.longitude);
+      if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+        let city = d.city || d.region || '当前位置';
+        try {
+          const gr = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&localityLanguage=zh-Hans`);
+          const gd = await gr.json();
+          city = gd.locality || gd.city || gd.principalSubdivision || city;
+        } catch (_) {}
+        return { city, lat, lon };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function initIpWeather() {
+    const loc = await detectIpLocation();
+    if (!loc) {
+      if (!userSwitched) setMood('sunny', false);
+      return;
+    }
+    try {
+      const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat.toFixed(4)}&longitude=${loc.lon.toFixed(4)}` +
+        '&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
+        '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m,wind_gusts_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5';
+      const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${loc.lat.toFixed(4)}&longitude=${loc.lon.toFixed(4)}` +
+        '&current=pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide&timezone=auto';
+
+      const [fcRes, aqRes] = await Promise.all([
+        fetch(fcUrl).then(r => r.json()),
+        fetch(aqUrl).then(r => r.json()).catch(() => null),
+      ]);
+      const cur = fcRes.current;
+      const daily = fcRes.daily;
+      if (!cur || !daily) return;
+
+      const isDay = cur.is_day === 1;
+      const sky = wmoToSky(cur.weather_code, isDay);
+      const temp = Math.round(cur.temperature_2m);
+      const feels = Math.round(cur.apparent_temperature);
+      const hi = Math.round(daily.temperature_2m_max[0]);
+      const lo = Math.round(daily.temperature_2m_min[0]);
+      const condText = wmoText(cur.weather_code);
+      const screen = sky === 'rain' ? 'rain' : (sky === 'snow' ? 'widget' : (sky === 'night' ? 'details' : 'sunny'));
+
+      localWeather = {
+        city: loc.city,
+        locLabel: `${loc.city} · 当前 IP 实时天气`,
+        temp: `${temp}°`,
+        hi: `${hi}°`,
+        lo: `${lo}°`,
+        cond: `${condText} · 体感温度 ${feels}°`,
+        sky,
+        screen,
+      };
+
+      document.querySelectorAll('.mood-btn[data-mood="local"]').forEach(b => {
+        b.style.display = 'inline-flex';
+        b.textContent = `📍 ${loc.city}`;
+      });
+      heroLoc.classList.add('clickable');
+
+      const hr = fcRes.hourly;
+      if (hr && hr.time && hr.time.length) {
+        const curTime = cur.time.slice(0, 13);
+        let startIdx = hr.time.findIndex(ts => ts.slice(0, 13) >= curTime);
+        if (startIdx < 0) startIdx = 0;
+        const next7 = [];
+        for (let i = 0; i < 7 && startIdx + i < hr.time.length; i++) {
+          const idx = startIdx + i;
+          const hCode = i === 0 ? cur.weather_code : hr.weather_code[idx];
+          const hDay = i === 0 ? isDay : hr.is_day[idx] === 1;
+          const pop = Math.round(hr.precipitation_probability[idx] || 0);
+          const prec = hr.precipitation[idx] || 0;
+          const ws = i === 0 ? (cur.wind_speed_10m || 0) : (hr.wind_speed_10m[idx] || 0);
+          const wg = hr.wind_gusts_10m[idx] || ws;
+          const hourNum = parseInt(hr.time[idx].slice(11, 13), 10);
+          next7.push({
+            time: i === 0 ? '现在' : `${hourNum}时`,
+            icon: wmoEmoji(hCode, hDay),
+            pop: pop >= 20 ? `${pop}%` : '',
+            temp: `${Math.round(i === 0 ? cur.temperature_2m : hr.temperature_2m[idx])}°`,
+            bar: prec <= 0 ? (pop >= 20 ? 12 : 4) : Math.min(100, Math.max(16, Math.round(Math.sqrt(prec / 6) * 100))),
+            wind: `${windLevel(ws)}级`,
+            gust: `${Math.round(wg / 3.6)}m/s`,
+          });
+        }
+        if (next7.length) {
+          hourlyData = next7;
+          renderHourly(hourlyMode);
+        }
+      }
+
+      if (daily.time && daily.time.length >= 4 && dailyMini) {
+        const days = daily.time.slice(0, 4).map((ds, i) => ({
+          label: i === 0 ? '今天' : ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(ds + 'T12:00:00').getDay()],
+          icon: wmoEmoji(daily.weather_code[i], true),
+          lo: daily.temperature_2m_min[i],
+          hi: daily.temperature_2m_max[i],
+        }));
+        const allLo = Math.min(...days.map(d => d.lo));
+        const allHi = Math.max(...days.map(d => d.hi));
+        const span = Math.max(1, allHi - allLo);
+        dailyMini.innerHTML = days.map((d, i) => {
+          const left = ((d.lo - allLo) / span) * 100;
+          const width = Math.max(10, ((d.hi - d.lo) / span) * 100);
+          const dot = i === 0 ? `<div class="temp-dot" style="left:${Math.max(left, Math.min(left + width, ((cur.temperature_2m - allLo) / span) * 100)).toFixed(1)}%"></div>` : '';
+          return `<div class="d-row">
+            <span>${d.label}</span><span>${d.icon}</span><span class="d-lo">${Math.round(d.lo)}°</span>
+            <div class="temp-track"><div class="temp-fill" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background:linear-gradient(90deg,${tempHex(d.lo)},${tempHex(d.hi)})"></div>${dot}</div>
+            <span class="d-hi">${Math.round(d.hi)}°</span>
+          </div>`;
+        }).join('');
+      }
+
+      if (aqRes && aqRes.current) {
+        const aq = cnAqi(aqRes.current);
+        if (aq) {
+          const aqiVal = document.getElementById('aqi-val');
+          const aqiDot = document.getElementById('aqi-dot');
+          if (aqiVal) aqiVal.textContent = `${aq.aqi} - ${aq.cat}`;
+          if (aqiDot) aqiDot.style.left = `${Math.max(2, Math.min(98, (aq.aqi / 500) * 100))}%`;
+        }
+      }
+
+      if (!userSwitched) setMood('local', true);
+    } catch (_) {
+      if (!userSwitched) setMood('sunny', false);
+    }
+  }
+  initIpWeather();
 
   // ------------------------------------------------------------ 支付宝 / 微信收款码切换
   const qrPanel = document.getElementById('qr-panel');

@@ -36,6 +36,23 @@ body[data-weather="snow"] {
   --accent: #E2F1FF;
 }
 
+body[data-weather="cloudy"] {
+  --card-bg: rgba(74, 88, 104, 0.42);
+  --card-bg-strong: rgba(60, 74, 90, 0.54);
+  --card-border: rgba(255, 255, 255, 0.22);
+  --accent: #D7E6F5;
+}
+
+.hero-loc.clickable {
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-loc.clickable:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
