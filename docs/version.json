@@ -1,9 +1,9 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3.0",
-  "title": "v1.3.0 · 摄影级积云重构与软件内更新",
-  "notes": "• 重构 AGSL 云层着色器：采用 5 阶摄影级体积积云 + 远近双层天空透视与太阳方向 3D 自阴影，彻底消除域扭曲杂乱漩涡感，晴间多云/阴/雨云幕更自然通透\n• 优化日晕镜头光斑与散景克制度，避免遮挡城市名与温度数字\n• 新增软件内自动/手动检查更新：启动静默检测、「设置 / ••• 菜单」手动检查、实时显示下载进度与网速、支持后台下载与一键拉起安装",
-  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.3.0/atmos-weather-v1.3.0.apk",
-  "apkSize": 19327455,
-  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.3.0"
+  "versionCode": 5,
+  "versionName": "1.3.1",
+  "title": "v1.3.1 · 高刷流畅度专项性能优化",
+  "notes": "• 彻底重构卡片毛玻璃渲染：全页 14 张卡片共享 1 份 0.25x 预烘焙模糊天空纹理，告别每帧重复执行 14 次全分辨率 28dp 高斯模糊，滑动期间零模糊开销并自动剔除屏幕外卡片\n• 大气云海与日晕改为 0.5x 离屏纹理 30fps 硬件缓存，并在 CLOUD_AGSL 中加入纯蓝天区与屏幕底部提前跳出，GPU 负载大幅降低、保持零马赛克细腻质感\n• 优化 Liquid Glass 液态玻璃按钮：离屏纹理化共享背景层 + 缓存 RenderEffect，避免每帧重复重放整屏绘制与重复创建特效对象\n• 全局统一单条帧时钟、预测量风向罗盘文本、预计算雨滴玻璃坐标，高刷手机滑动更丝滑跟手",
+  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.3.1/atmos-weather-v1.3.1.apk",
+  "apkSize": 19327459,
+  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.3.1"
 }
