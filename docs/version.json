@@ -1,9 +1,9 @@
 {
-  "versionCode": 6,
-  "versionName": "1.3.2",
-  "title": "v1.3.2 · 数据源底部标注细节修复",
-  "notes": "• 修复切换彩云天气、和风天气、OpenWeather 或自定义数据源后，天气主页面底部与空状态仍固定显示 Open-Meteo 的问题，现已实时同步当前所选天气数据源\n• 同步修正底部地图数据标注为「高德地图」，与实际使用的底图服务保持一致",
-  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.3.2/atmos-weather-v1.3.2.apk",
-  "apkSize": 19327455,
-  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.3.2"
+  "versionCode": 7,
+  "versionName": "1.4.0",
+  "title": "v1.4.0 · 补齐全部 iOS 26 卡片二级详情页",
+  "notes": "• 全量补齐主页 14 张卡片的二级交互详情页，点击任意卡片均可滑出 iOS 26 风格暗色圆角详情页\n• 统一多日指标详情页（天气状况 / 体感温度 / 紫外线 / 风 / 降水 / 湿度 / 能见度 / 气压）：支持 10 日日期切换条、悬浮毛玻璃指标下拉菜单、按住 24 小时曲线左右滑动查看任意整点数值、每日摘要、今日与昨日对比条与单位切换\n• 写实月相详情页：大号 3D 月球（滚动吸顶紧凑条）+ 左右拖动实时演变月相的时间标尺 + 地月距离 + 交互式逐日微型月相日历（含新月/满月日期）\n• 日出日落详情页：可拖动 24 小时太阳高度轨迹、第一束光/日出/日落/最后一束光与总日照时长、全年 12 个月平均日出日落时间与日照长度条\n• 空气质量详情页（6 项污染物分项明细 + 一键直达 AQI 地图）与历史平均值详情页（气温/降水切换 + 10 日趋势对比图）",
+  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.0/atmos-weather-v1.4.0.apk",
+  "apkSize": 19392995,
+  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.0"
 }
