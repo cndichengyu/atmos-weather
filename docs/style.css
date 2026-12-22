@@ -434,6 +434,135 @@ body[data-weather="hail"] .wcard::after {
   background: rgba(255, 255, 255, 0.24);
 }
 
+/* 国内高速下载节点下拉选择器与实时优选状态 */
+.mirror-dropdown {
+  position: relative;
+}
+
+.btn-mirror-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.btn-mirror-trigger:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-mirror-trigger svg {
+  transition: transform 0.18s ease;
+}
+
+.mirror-dropdown.open .btn-mirror-trigger svg {
+  transform: rotate(180deg);
+}
+
+.mirror-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 264px;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(16, 24, 38, 0.88);
+  backdrop-filter: blur(28px) saturate(1.55);
+  -webkit-backdrop-filter: blur(28px) saturate(1.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 60;
+}
+
+.mirror-dropdown.open .mirror-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.mirror-menu-title {
+  padding: 6px 10px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  margin-bottom: 4px;
+}
+
+.mirror-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 11px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.mirror-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+.mirror-item.active {
+  background: rgba(90, 200, 250, 0.20);
+  color: #7AD7FF;
+  font-weight: 600;
+}
+
+.ms-val {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.mirror-item.active .ms-val {
+  color: #7AD7FF;
+}
+
+.hero-status {
+  margin: -10px 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+}
+
+.dot-live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30D158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+  flex: 0 0 auto;
+}
+
 .hero-specs {
   display: flex;
   flex-wrap: wrap;
@@ -1249,19 +1378,56 @@ body[data-weather="hail"] .wcard::after {
 
 .footer {
   padding: 28px 0 56px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 13px;
   line-height: 1.85;
 }
 
-.footer a {
-  color: rgba(255, 255, 255, 0.90);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.footer a:hover { border-bottom-color: #fff; }
+.footer-left,
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.footer-left strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer-sep,
+.footer-muted {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-meta {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.footer a:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.65);
+}
 
 /* 灯箱 */
 .lightbox {
@@ -1326,6 +1492,7 @@ body[data-weather="hail"] .wcard::after {
 @media (max-width: 560px) {
   .brand span small { display: none; }
   .weather-switcher { display: none; }
+  .mirror-menu { width: min(264px, calc(100vw - 40px)); }
   .hourly-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hourly-strip .h-cell:nth-child(n+5) { display: none; }
   .font-compare { grid-template-columns: 1fr; }

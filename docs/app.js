@@ -1226,6 +1226,79 @@
   }
   initIpWeather();
 
+  // ------------------------------------------------------------ 国内高速下载节点自动测速与切换
+  const mirrorDropdown = document.getElementById('mirror-dropdown');
+  const mirrorToggle = document.getElementById('mirror-toggle');
+  if (mirrorDropdown && mirrorToggle) {
+    mirrorToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mirrorDropdown.classList.toggle('open');
+      mirrorToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!mirrorDropdown.contains(e.target)) {
+        mirrorDropdown.classList.remove('open');
+        mirrorToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  const mirrorItems = Array.from(document.querySelectorAll('.mirror-item'));
+  const primaryLinks = document.querySelectorAll('.js-dl-primary');
+  const mirrorStatusSpan = document.querySelector('#mirror-status span');
+  const mirrorBtnLabel = document.getElementById('mirror-btn-label');
+  const mirrorProbes = [
+    { idx: 0, name: '高速线路 1', ping: 'https://gh-proxy.org/' },
+    { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.com/' },
+    { idx: 2, name: '高速线路 3', ping: 'https://hk.gh-proxy.org/' },
+    { idx: 3, name: '高速线路 4', ping: 'https://gh.ddlc.top/' },
+    { idx: 4, name: '高速线路 5', ping: 'https://git.yylx.win/' },
+  ];
+
+  function pickMirror(idx, statusMsg, shortName) {
+    const item = mirrorItems[idx];
+    if (!item) return;
+    mirrorItems.forEach((l) => l.classList.remove('active'));
+    item.classList.add('active');
+    const url = item.getAttribute('href');
+    if (url) primaryLinks.forEach((a) => a.setAttribute('href', url));
+    if (mirrorStatusSpan && statusMsg) mirrorStatusSpan.textContent = statusMsg;
+    if (mirrorBtnLabel && shortName) mirrorBtnLabel.textContent = shortName;
+  }
+
+  mirrorItems.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      const label = item.querySelector('span')?.textContent || `线路 ${idx + 1}`;
+      pickMirror(idx, `已切换至：${label} · 18.5 MB · 零广告免密钥`, label);
+      mirrorDropdown?.classList.remove('open');
+      mirrorToggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  let mirrorPicked = false;
+  mirrorProbes.forEach((m) => {
+    const t0 = performance.now();
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 3200);
+    fetch(m.ping, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+      .then(() => {
+        clearTimeout(tm);
+        const ms = Math.max(12, Math.round(performance.now() - t0));
+        const item = mirrorItems[m.idx];
+        const msEl = item?.querySelector('.ms-val');
+        if (msEl) msEl.textContent = `${ms}ms`;
+        if (!mirrorPicked) {
+          mirrorPicked = true;
+          pickMirror(m.idx, `已优选最快国内节点：${m.name} (${ms}ms) · 18.5 MB · 零广告免密钥`, m.name);
+        }
+      })
+      .catch(() => {
+        clearTimeout(tm);
+        const msEl = mirrorItems[m.idx]?.querySelector('.ms-val');
+        if (msEl) msEl.textContent = '超时';
+      });
+  });
+
   // ------------------------------------------------------------ 支付宝 / 微信收款码切换
   const qrPanel = document.getElementById('qr-panel');
   const qrImg = document.getElementById('qr-img');

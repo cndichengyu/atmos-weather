@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/atmos-weather/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.2/atmos-weather-v1.4.2.apk"><strong>⬇️ 立即下载 (v1.4.2)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk"><strong>国内高速下载 (v1.4.3 · 18.5 MB)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/atmos-weather/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -46,6 +46,13 @@
 - **iOS 风格桌面小组件**：支持小（2×2）/ 中（4×2）/ 大（4×4）三种尺寸随拉伸自适应，同款动态天色与云层。
 - **自由接入天气数据源**：默认使用免密钥 Open-Meteo，同时支持在设置中填入密钥接入 **和风天气 QWeather**、**彩云天气**、**OpenWeather One Call 3.0** 或任意兼容 Open-Meteo 格式的自定义接口，密钥仅保存在本机。
 - **字体与定位**：默认内置 iOS 风格字体（超细大号温度 + 苹方风格中文），支持在设置中一键切换系统字体；纯系统 `LocationManager` 定位，国内机型无需 Google Play 服务。
+
+## 同系列应用
+
+- [地图 · Atlas Maps](https://cndichengyu.github.io/atlas-maps/)
+- [备忘录 · Memo Notes](https://cndichengyu.github.io/memo-notes/)
+- [图书 · Folio Books](https://cndichengyu.github.io/folio-books/)
+- [iOS 键盘](https://cndichengyu.github.io/ios-keyboard/)
 
 ## 安装要求
 

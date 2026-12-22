@@ -1,9 +1,16 @@
 {
-  "versionCode": 9,
-  "versionName": "1.4.2",
-  "title": "v1.4.2 · 修复日出日落昼夜判定 & 支持作者弹窗",
-  "notes": "• 彻底修复日出/日落后天空仍停留在夜间或白天的延迟问题：主页面、城市列表、逐小时预报、二级详情页与桌面小组件统一改为依据当日真实日出/日落时刻与实时分钟时钟即时切换昼夜，不再受接口 15 分钟快照或本地缓存影响\n• 修复逐小时天气栏在日出或日落已过后仍于「现在」右侧显示过去日出/日落节点的问题，仅展示未来即将到来的日出与日落\n• 新增首次安装及每次版本更新后首次进入的「请作者喝杯咖啡」支持弹窗（默认优先展示微信收款码，支持切换支付宝与一键保存到相册，每个版本仅温柔提示一次，且自动避开系统权限弹窗）；设置页赞赏入口与官网同步默认首选微信收款码",
-  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.2/atmos-weather-v1.4.2.apk",
-  "apkSize": 19392995,
-  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.2"
+  "versionCode": 10,
+  "versionName": "1.4.3",
+  "title": "v1.4.3 · 软件内多线路 4 线程极速更新 & 官网高速下载",
+  "notes": "• 软件内更新全面升级为极速多线路引擎：版本检测支持官网 + jsDelivr 国内双 CDN 自动回退，无需代理即可秒速检查更新\n• 应用内更新支持多条国内高速镜像并发轻量 Range 测速选优（自动校验 APK 文件头过滤失效节点），并启用 4 线程 HTTP Range 分片并发满速下载，不支持分片的线路自动无感降级\n• 更新弹窗「浏览器高速下载」同步默认走实测最快的国内加速节点\n• 官网同步上线国内多线路自动测速高速下载、节点手动切换下拉菜单，并在页脚加入「同系列」直达链接（地图 / 备忘录 / 图书 / 输入法）",
+  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
+  "apkSize": 19409375,
+  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.3",
+  "mirrors": [
+    "https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk"
+  ]
 }
