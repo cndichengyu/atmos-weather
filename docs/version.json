@@ -1,9 +1,9 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.1",
-  "title": "v1.4.1 · 支持自定义导入 TTF/OTF 字体",
-  "notes": "• 设置 → 字体新增「导入自定义字体 (.ttf / .otf)」功能，支持从手机本地导入任意 TTF / OTF / TTC 字体文件（支持多个字体保存、一键切换与删除）\n• 新增实时字体效果预览卡片，切换或导入字体后主界面、全部二级详情页与桌面小组件即时同步生效\n• 自动校验字体文件合法性并智能检测可变字体（fvar）字重轴；若导入纯英文或数字字体，中文将自动平滑回退到内置苹方风格字体",
-  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.1/atmos-weather-v1.4.1.apk",
+  "versionCode": 9,
+  "versionName": "1.4.2",
+  "title": "v1.4.2 · 修复日出日落昼夜判定 & 支持作者弹窗",
+  "notes": "• 彻底修复日出/日落后天空仍停留在夜间或白天的延迟问题：主页面、城市列表、逐小时预报、二级详情页与桌面小组件统一改为依据当日真实日出/日落时刻与实时分钟时钟即时切换昼夜，不再受接口 15 分钟快照或本地缓存影响\n• 修复逐小时天气栏在日出或日落已过后仍于「现在」右侧显示过去日出/日落节点的问题，仅展示未来即将到来的日出与日落\n• 新增首次安装及每次版本更新后首次进入的「请作者喝杯咖啡」支持弹窗（默认优先展示微信收款码，支持切换支付宝与一键保存到相册，每个版本仅温柔提示一次，且自动避开系统权限弹窗）；设置页赞赏入口与官网同步默认首选微信收款码",
+  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.2/atmos-weather-v1.4.2.apk",
   "apkSize": 19392995,
-  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.1"
+  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.2"
 }
