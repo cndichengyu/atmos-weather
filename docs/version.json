@@ -1,16 +1,16 @@
 {
-  "versionCode": 10,
-  "versionName": "1.4.3",
-  "title": "v1.4.3 · 软件内多线路 4 线程极速更新 & 官网高速下载",
-  "notes": "• 软件内更新全面升级为极速多线路引擎：版本检测支持官网 + jsDelivr 国内双 CDN 自动回退，无需代理即可秒速检查更新\n• 应用内更新支持多条国内高速镜像并发轻量 Range 测速选优（自动校验 APK 文件头过滤失效节点），并启用 4 线程 HTTP Range 分片并发满速下载，不支持分片的线路自动无感降级\n• 更新弹窗「浏览器高速下载」同步默认走实测最快的国内加速节点\n• 官网同步上线国内多线路自动测速高速下载、节点手动切换下拉菜单，并在页脚加入「同系列」直达链接（地图 / 备忘录 / 图书 / 输入法）",
-  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
-  "apkSize": 19409375,
-  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.3",
+  "versionCode": 11,
+  "versionName": "1.4.4",
+  "title": "v1.4.4 · 平板端横屏分栏适配 & 修复和风天气 403",
+  "notes": "• 全面支持平板端横屏（iPadOS 26 风格双栏分屏）：解除竖屏锁定，平板横屏自动启用左侧可收起城市边栏 + 右侧多栏 Bento 天气画布（10 日预报与空气质量/降水地图并排、风力与月相双卡并排、4 列方形指标磁贴），二级详情页、设置弹窗与雷达地图同步适配居中浮窗与安全区避让，横屏太阳日晕与天空粒子按比例自适应\n• 彻底修复和风天气（QWeather）报 403 问题：改用和风官方推荐的 X-QW-Api-Key 请求头鉴权（并自动识别粘贴的 JWT Token 改用 Authorization: Bearer，绝不与 URL key 参数混用）；强制校验并清洗控制台专属 API Host（拦截已停用的 devapi.qweather.com / api.qweather.com 旧公共域名）\n• 优化和风天气免费订阅兼容与 403 诊断：支持 10 日 → 7 日 → 3 日预报与空气质量接口智能降级，自动记住无 10 日权限的 Host 避免重复触发 403 风控，并完整解压解析和风 RFC 7807 错误体展示精确中文排查提示",
+  "apkUrl": "https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk",
+  "apkSize": 19425739,
+  "releaseUrl": "https://github.com/cndichengyu/atmos-weather/releases/tag/v1.4.4",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk"
   ]
 }

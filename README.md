@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/atmos-weather/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.3/atmos-weather-v1.4.3.apk"><strong>国内高速下载 (v1.4.3 · 18.5 MB)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/atmos-weather/releases/download/v1.4.4/atmos-weather-v1.4.4.apk"><strong>国内高速下载 (v1.4.4 · 18.5 MB)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/atmos-weather/releases"><strong>📦 全部版本</strong></a>
 </p>
